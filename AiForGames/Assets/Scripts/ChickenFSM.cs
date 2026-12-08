@@ -301,7 +301,7 @@ public class ChickenFSM : MonoBehaviour
     void Start()
     {
         obstacleMask = LayerMask.GetMask("Walls");
-        animalMask = LayerMask.GetMask("Animals");
+        animalMask = LayerMask.GetMask("Animals", "Tigers");
 
         chicken = new Chicken();
         chicken.start(this);

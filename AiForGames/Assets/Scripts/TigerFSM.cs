@@ -81,7 +81,7 @@ public class TigerFSM : MonoBehaviour
 
 
     private LayerMask animalMask;
-    private float AniDetectionRadius = 1f;
+    private float AniDetectionRadius = 3f;
     private bool IsAnimalNearby(Vector3 position)
     {
         Collider[] nearbyAnimals = Physics.OverlapSphere(position, AniDetectionRadius, animalMask, QueryTriggerInteraction.Collide);
@@ -297,7 +297,7 @@ public class TigerFSM : MonoBehaviour
     void Start()
     {
         obstacleMask = LayerMask.GetMask("Walls");
-        animalMask = LayerMask.GetMask("Animals");
+        animalMask = LayerMask.GetMask("Animals", "Chickens");
 
         tiger = new Tiger();
         tiger.start(this);
