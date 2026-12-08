@@ -23,19 +23,11 @@ public class ChickenFSM : MonoBehaviour
     }
 
 
-
     float wanderRad = 3f;
     float moveSpeed = 1f;
     private float avoidDistance = 3f;
-    private float avoidStrength = 4f;
     private float rayAngle = 35f;
     private LayerMask obstacleMask;
-
-  
-    private LayerMask animalMask;
-    private float fleeDetectionRadius = 1f;
-    private float fleeSpeed = 2.5f;
-    private float fleeDuration = 3.5f;   
 
     private Vector3 GetAvoidanceDirection(Vector3 position, Vector3 moveDirection)
     {
@@ -85,12 +77,16 @@ public class ChickenFSM : MonoBehaviour
             avoidance += leftSide * closeness;
         }
 
-        return avoidance * avoidStrength;
+        return avoidance * 4f;
     }
+
+
+    private LayerMask animalMask;
+    private float AniDetectionRadius = 1f;
 
     private bool IsAnimalNearby(Vector3 position)
     {
-        Collider[] nearbyAnimals = Physics.OverlapSphere(position, fleeDetectionRadius, animalMask, QueryTriggerInteraction.Collide);
+        Collider[] nearbyAnimals = Physics.OverlapSphere(position, AniDetectionRadius, animalMask, QueryTriggerInteraction.Collide);
 
         foreach (Collider animal in nearbyAnimals)
         {
@@ -115,7 +111,7 @@ public class ChickenFSM : MonoBehaviour
 
         public override void enter()
         {
-            Debug.Log("Entering Wander State");
+            Debug.Log("Chicken in Wander State");
             targetPosition = PickValidTarget();
         }
 
@@ -185,6 +181,10 @@ public class ChickenFSM : MonoBehaviour
         }
     }
 
+
+    private float fleeSpeed = 2.5f;
+    private float fleeDuration = 3.5f;
+
     class FleeState : State
     {
         ChickenFSM chicken;
@@ -197,7 +197,7 @@ public class ChickenFSM : MonoBehaviour
         }
         public override void enter()
         {
-            Debug.Log("Entering Flee State");
+            Debug.Log("Chicken in Flee State");
             fleeTimer = 0f;
             lastFleeDirection = Vector3.zero;
         }
@@ -236,7 +236,7 @@ public class ChickenFSM : MonoBehaviour
 
         private Vector3 GetFleeDirection(Vector3 position)
         {
-            Collider[] nearbyAnimals = Physics.OverlapSphere(position, chicken.fleeDetectionRadius, chicken.animalMask, QueryTriggerInteraction.Collide);
+            Collider[] nearbyAnimals = Physics.OverlapSphere(position, chicken.AniDetectionRadius, chicken.animalMask, QueryTriggerInteraction.Collide);
 
             if (nearbyAnimals.Length == 0)
             {
